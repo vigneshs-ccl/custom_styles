@@ -1,0 +1,185 @@
+/* Loading Component Base Styles */
+.tvsm-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Size Variants */
+.tvsm-loading--sm {
+  --loading-size: 1rem;
+  --loading-bar-height: 0.25rem;
+  --loading-pulse-size: 0.5rem;
+}
+
+.tvsm-loading--md {
+  --loading-size: 1.5rem;
+  --loading-bar-height: 0.375rem;
+  --loading-pulse-size: 0.75rem;
+}
+
+.tvsm-loading--lg {
+  --loading-size: 2rem;
+  --loading-bar-height: 0.5rem;
+  --loading-pulse-size: 1rem;
+}
+
+/* Spinner Variant */
+.tvsm-loading__spinner {
+  width: var(--loading-size);
+  height: var(--loading-size);
+  position: relative;
+}
+
+.tvsm-loading__spinner-ring {
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--color-surface-muted, #e5e7eb);
+  border-top: 2px solid var(--color-surface-highlight, #3b82f6);
+  border-radius: var(--radius-pill, 50%);
+  box-sizing: border-box;
+}
+
+.tvsm-loading__spinner--animated .tvsm-loading__spinner-ring {
+  animation: tvsm-loading-spin var(--motion-duration-sm, 1s) linear infinite;
+}
+
+/* Progress Bar Variant */
+.tvsm-loading__bar-container {
+  width: 200px;
+  height: var(--loading-bar-height);
+  background-color: var(--color-surface-muted, #e5e7eb);
+  border-radius: var(--radius-sm, 0.25rem);
+  overflow: hidden;
+  position: relative;
+}
+
+.tvsm-loading__bar {
+  height: 100%;
+  background-color: var(--color-surface-highlight, #3b82f6);
+  border-radius: var(--radius-sm, 0.25rem);
+  width: 0%;
+}
+
+.tvsm-loading__bar--animated {
+  animation: tvsm-loading-bar var(--motion-duration-sm, 1.5s) ease-in-out infinite;
+}
+
+/* Pulse Variant */
+.tvsm-loading__pulse {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--loading-pulse-size) * 0.25);
+}
+
+.tvsm-loading__pulse-dot {
+  width: var(--loading-pulse-size);
+  height: var(--loading-pulse-size);
+  background-color: var(--color-surface-highlight, #3b82f6);
+  border-radius: var(--radius-pill, 50%);
+}
+
+.tvsm-loading__pulse--animated .tvsm-loading__pulse-dot:nth-child(1) {
+  animation: tvsm-loading-pulse var(--motion-duration-sm, 1.4s) ease-in-out infinite;
+}
+
+.tvsm-loading__pulse--animated .tvsm-loading__pulse-dot:nth-child(2) {
+  animation: tvsm-loading-pulse var(--motion-duration-sm, 1.4s) ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+
+.tvsm-loading__pulse--animated .tvsm-loading__pulse-dot:nth-child(3) {
+  animation: tvsm-loading-pulse var(--motion-duration-sm, 1.4s) ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+/* Static State */
+.tvsm-loading--static .tvsm-loading__spinner-ring {
+  border-top-color: var(--color-surface-highlight, #3b82f6);
+}
+
+.tvsm-loading--static .tvsm-loading__bar {
+  width: 30%;
+}
+
+.tvsm-loading--static .tvsm-loading__pulse-dot {
+  opacity: 0.6;
+}
+
+/* Animations */
+@keyframes tvsm-loading-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tvsm-loading-bar {
+  0% {
+    width: 0%;
+    transform: translateX(-100%);
+  }
+  50% {
+    width: 100%;
+    transform: translateX(0%);
+  }
+  100% {
+    width: 0%;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes tvsm-loading-pulse {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Accessibility */
+.tvsm-loading[role="status"] {
+  /* Ensure screen readers announce loading state */
+}
+
+/* Focus styles for interactive contexts */
+.tvsm-loading:focus-visible {
+  outline: 2px solid var(--color-surface-highlight, #3b82f6);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm, 0.25rem);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .tvsm-loading__spinner-ring {
+    border-color: currentColor;
+    border-top-color: var(--color-surface-highlight, #3b82f6);
+  }
+  
+  .tvsm-loading__bar {
+    background-color: currentColor;
+  }
+  
+  .tvsm-loading__pulse-dot {
+    background-color: currentColor;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .tvsm-loading__spinner--animated .tvsm-loading__spinner-ring,
+  .tvsm-loading__bar--animated,
+  .tvsm-loading__pulse--animated .tvsm-loading__pulse-dot {
+    animation: none;
+  }
+  
+  .tvsm-loading--static .tvsm-loading__bar {
+    width: 50%;
+  }
+}
